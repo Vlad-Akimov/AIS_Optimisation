@@ -20,7 +20,29 @@ node_modules/
 .env.*
 *.key
 *.pem
+.claudeignore
 secrets/
 
 results/
 structure.txt
+
+# C++ (сборка и артефакты)
+cpp/build/
+cpp/ais_bench
+cpp/ais_bench.exe
+cpp/CMakeCache.txt
+cpp/CMakeFiles/
+cpp/cmake_install.cmake
+cpp/Makefile
+cpp/*.o
+cpp/*.obj
+cpp/*.pdb
+cpp/*.ilk
+*.exe
+*.out
+
+# Java (сборка и артефакты)
+java/out/
+*.class
+*.jar
+hs_err_pid*.log
