@@ -62,7 +62,7 @@ class TestFunction(ABC):
         if shift is not None:
             self.info.x_star = [x + self.shift for x in self.info.x_star]
 
-    # ---------- что нужно определить в наследниках ----------
+    #  что нужно определить в наследниках 
 
     @abstractmethod
     def _f_batch(self, Z: np.ndarray) -> np.ndarray:
@@ -72,7 +72,7 @@ class TestFunction(ABC):
     def _z_star(self) -> List[np.ndarray]:
         """Точки минимума в сдвинутых координатах."""
 
-    # ---------- общий интерфейс ----------
+    #  общий интерфейс 
 
     def _build_info(self) -> FunctionInfo:
         return FunctionInfo(
@@ -109,7 +109,7 @@ class TestFunction(ABC):
             raise ValueError(f"{self.NAME}: ожидалось dim={self.dim}, получено {X.size}")
         return float(self.evaluate_batch(X[None, :])[0])
 
-    # ---------- вспомогательные методы ----------
+    #  вспомогательные методы 
 
     def _get_bounds_array(self) -> np.ndarray:
         """Границы в виде массива shape (dim, 2)."""

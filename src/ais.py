@@ -77,14 +77,14 @@ class ImmuneNetworkOptimizer:
         self.n_evaluations = 0
         self.history: list[float] = []
 
-    # ---------- служебные ----------
+    #  служебные 
 
     def _evaluate_population(self, S: np.ndarray) -> np.ndarray:
         """Пакетное вычисление фитнеса (учитывает счётчик испытаний)."""
         self.n_evaluations += len(S)
         return self.test_func.evaluate_batch(S)
 
-    # ---------- шаги алгоритма ----------
+    #  шаги алгоритма 
 
     def _initialize(self) -> np.ndarray:
         """Шаг 1: случайная инициализация |S^b| антител."""
@@ -148,7 +148,7 @@ class ImmuneNetworkOptimizer:
             )
         return S_all, fit_all
 
-    # ---------- главный цикл ----------
+    #  главный цикл 
 
     def optimize(self) -> AISResult:
         S = self._initialize()

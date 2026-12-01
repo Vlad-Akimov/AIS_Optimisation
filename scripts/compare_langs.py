@@ -39,7 +39,7 @@ FUNC_ORDER = ["sphere", "rosenbrock", "rastrigin", "ackley", "griewank",
               "levy", "schwefel", "step", "himmelblau"]
 
 
-# ---------------------------------------------------------------- данные
+#  данные
 
 def load(path: Path) -> pd.DataFrame:
     df = pd.read_csv(path)
@@ -104,7 +104,7 @@ def equivalence(df: pd.DataFrame) -> pd.DataFrame:
     return eq
 
 
-# ---------------------------------------------------------------- markdown
+#  markdown
 
 def md_table(df: pd.DataFrame, fmt: dict | None = None) -> str:
     fmt = fmt or {}
@@ -178,7 +178,7 @@ def loop_vs_numpy(df: pd.DataFrame) -> str | None:
             f"Алгоритм и ГСЧ одни и те же, отличается только способ вычисления функции.")
 
 
-# ---------------------------------------------------------------- графики
+#  графики
 
 def _funcs_present(df: pd.DataFrame) -> list[str]:
     return [f for f in FUNC_ORDER if f in set(df["func"])]
@@ -282,7 +282,7 @@ def plot_pvalues(eq: pd.DataFrame, path: Path) -> None:
     plt.close(fig)
 
 
-# ---------------------------------------------------------------- отчёт
+#  отчёт
 
 def build_report(df, s, eq, env) -> str:
     L: list[str] = ["# Сравнение реализаций: Python, C++, Java", ""]
