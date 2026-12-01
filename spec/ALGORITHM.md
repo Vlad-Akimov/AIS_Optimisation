@@ -20,7 +20,7 @@
 
 ## Алгоритм (минимизация функции `f` в гиперпараллелепипеде `[lo; hi]^n`)
 
-```
+``` bash
 S  <- random_population(|S^b|)             # равномерно в [lo; hi]^n
 fS <- f(S)                                 # |S^b| вычислений
 f_best <- min(fS);  stagnation <- 0;  t_last <- 0

@@ -4,7 +4,7 @@
 
 ## Сборка
 
-```
+``` bash
 cd cpp
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
@@ -12,13 +12,13 @@ cmake --build build --config Release
 
 Без CMake (g++ / MinGW):
 
-```
+``` bash
 g++ -O2 -std=c++17 -o ais_bench main.cpp
 ```
 
 ## Запуск
 
-```
+``` bash
 # проверка корректности функций по контрольным значениям
 ais_bench --golden ../tests/golden/golden.csv
 

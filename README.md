@@ -4,11 +4,11 @@
 Основа - глава 4 «Искусственные иммунные системы» из книги (фрагменты лежат в `data/article/`).
 Алгоритм реализован на **Python, C++ и Java** и проверяется на наборе тестовых функций.
 
-Что уже сделано и на чём остановились - в [status.md](status.md).
+Что уже сделано и на чём остановились - в [status.md](STATUS.md).
 
 ## Структура
 
-```
+``` bash
 spec/       спецификация алгоритма (ALGORITHM.md) и тестовых функций (functions.md) - общая для всех языков
 src/        Python: ais.py (алгоритм), functions.py (функции), experiment.py (мультистарт и метрики)
 scripts/    запускаемые скрипты (см. ниже)
@@ -21,7 +21,7 @@ results/    результаты экспериментов (в git не поп�
 
 ## Установка
 
-```
+``` bash
 python -m venv .venv
 .venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
@@ -31,7 +31,7 @@ pip install -r requirements.txt
 
 Все команды выполняются из корня проекта.
 
-```
+``` bash
 # тесты (14 штук: функции, алгоритм, br, метрики)
 python -m unittest discover -s tests -v
 
@@ -54,7 +54,7 @@ python scripts/plot_results.py
 
 ## C++ и Java
 
-```
+``` bash
 # C++ (Linux / MinGW)
 cd cpp && g++ -O2 -std=c++17 -o ais_bench main.cpp
 ./ais_bench --golden ../tests/golden/golden.csv                  # Windows PowerShell: .\ais_bench.exe ...
@@ -74,7 +74,7 @@ java -cp out Bench --golden ../tests/golden/golden.csv
 
 ## Сравнение языков
 
-```
+``` bash
 python scripts/run_lang_benchmark.py --build --quick     # быстрая проверка
 python scripts/run_lang_benchmark.py --build             # полный прогон (последовательно, ~15–30 минут)
 python scripts/compare_langs.py                          # таблицы, тесты Манна–Уитни, графики

@@ -4,14 +4,14 @@
 
 ## Сборка
 
-```
+``` bash
 cd java
 javac -d out TestFunction.java Ais.java Bench.java
 ```
 
 ## Запуск
 
-```
+``` bash
 # проверка корректности функций по контрольным значениям
 java -cp out Bench --golden ../tests/golden/golden.csv
 
