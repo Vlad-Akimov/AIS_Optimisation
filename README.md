@@ -40,12 +40,20 @@ python scripts/run_single.py
 
 # эксперимент по методике книги: зависимость от n_c, alpha, br и сравнение со случайным поиском
 python scripts/run_experiment.py --quick                       # проверка за секунды
-python scripts/run_experiment.py --functions rosenbrock rastrigin himmelblau --runs 30
-python scripts/run_experiment.py --functions all --shifted --out experiment_shifted.csv
-# (полный прогон может занять десятки минут; результат - results/experiment.csv)
+python scripts/run_experiment.py --functions all --runs 30 --jobs 8
+python scripts/run_experiment.py --functions all --runs 30 --jobs 8 --shifted --out experiment_shifted.csv
+# --jobs N - число параллельных процессов (качество результатов не зависит, time_mean при этом недостоверен)
+# --params br --br-values 0 2 4 8 16 - только развёртка по br с собственной сеткой
+# результат - results/experiment.csv
 
-# графики по results/experiment.csv (аналог рис. 4.1–4.3 книги; графики по br пока не реализованы)
-python scripts/plot_results.py
+# воспроизведение табл. 4.1 книги (двумерные задачи, 30 стартов) -> results/table41.md
+python scripts/reproduce_table41.py
+
+# графики (аналог рис. 4.1-4.3 книги + сравнение с RS) -> results/figures/
+python scripts/plot_results.py experiment.csv
+
+# сводка для отчёта: влияние параметров, сопоставление с книгой, RS -> results/experiment_report.md
+python scripts/summarize_experiment.py experiment.csv
 ```
 
 Функции: `sphere, rosenbrock, rastrigin, ackley, griewank, levy, schwefel, step, himmelblau`
